@@ -189,7 +189,8 @@ createButton.onclick = () => {
         .filter(Boolean)
         .map(encodeValue);
 
-    let url = `open.html?values=${values.join(",")}`;
+    let url = new URL("open.html", window.location.href).toString();
+    url += `?values=${values.join(",")}`;
 
     let c = state.carrier.trim();
     if (c) {
